@@ -1,0 +1,2 @@
+- Przed commitem uruchom `ruff check app/ tests/` oraz `ruff format --check app/ tests/`, tak jak robi to CI.
+- Komunikaty dla użytkownika pisz po polsku, tak jak w istniejącym kodzie.

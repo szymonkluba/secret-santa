@@ -10,3 +10,5 @@ dist/
 .ruff_cache/
 .pytest_cache/
 .mypy_cache/
+deploy/*.pem
+deploy/*.pem.pub
