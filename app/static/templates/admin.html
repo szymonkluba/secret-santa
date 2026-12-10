@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secret Santa — Panel administratora</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="snowflakes" aria-hidden="true">
+        <div class="snowflake">&#10052;</div>
+        <div class="snowflake">&#10052;</div>
+        <div class="snowflake">&#10053;</div>
+        <div class="snowflake">&#10052;</div>
+        <div class="snowflake">&#10053;</div>
+        <div class="snowflake">&#10052;</div>
+    </div>
+
+    <div class="container admin-container">
+        <!-- Admin login -->
+        <div id="admin-login" class="card">
+            <h1>&#128274; Panel administratora</h1>
+            <form id="admin-login-form">
+                <div class="form-group">
+                    <label for="admin-password">Hasło administratora</label>
+                    <input type="password" id="admin-password" placeholder="Hasło" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Zaloguj</button>
+                <div id="admin-login-error" class="error-msg" hidden></div>
+            </form>
+        </div>
+
+        <!-- Admin dashboard -->
+        <div id="admin-dashboard" hidden>
+            <div class="admin-header">
+                <h1>&#127877; Panel administratora</h1>
+                <button id="logout-btn" class="btn btn-small btn-secondary">Wyloguj</button>
+            </div>
+
+            <!-- Status -->
+            <div class="status-card">
+                <h2>Status losowania</h2>
+                <div class="status-bar-wrapper">
+                    <div id="status-bar" class="status-bar">
+                        <div id="status-fill" class="status-fill"></div>
+                    </div>
+                    <span id="status-text" class="status-text">0 / 0</span>
+                </div>
+            </div>
+
+            <!-- Add participant -->
+            <div class="card">
+                <h2>Dodaj uczestnika</h2>
+                <form id="add-form" class="add-form">
+                    <div class="form-row">
+                        <input type="text" id="new-name" placeholder="Imię" required>
+                        <input type="text" id="new-code" placeholder="Kod osobisty" required>
+                        <button type="submit" class="btn btn-primary">Dodaj</button>
+                    </div>
+                    <div id="add-error" class="error-msg" hidden></div>
+                </form>
+            </div>
+
+            <!-- Participant list -->
+            <div class="card">
+                <h2>Uczestnicy</h2>
+                <div id="participants-list" class="participants-list">
+                    <p class="empty-msg">Brak uczestników</p>
+                </div>
+            </div>
+
+            <!-- Reset -->
+            <div class="card danger-zone">
+                <h2>Strefa niebezpieczna</h2>
+                <p>Resetowanie usunie wszystkie wyniki losowania. Uczestnicy pozostaną.</p>
+                <button id="reset-btn" class="btn btn-danger">Resetuj losowanie</button>
+            </div>
+        </div>
+
+        <a href="/" class="back-link">&#8592; Wróć do strony głównej</a>
+    </div>
+
+    <!-- Confirm dialog -->
+    <div id="confirm-overlay" class="confirm-overlay" hidden>
+        <div class="confirm-dialog">
+            <p id="confirm-text"></p>
+            <div class="confirm-actions">
+                <button id="confirm-yes" class="btn btn-danger">Tak, resetuj</button>
+                <button id="confirm-no" class="btn btn-secondary">Anuluj</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/admin.js"></script>
+</body>
+</html>
