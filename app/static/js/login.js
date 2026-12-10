@@ -27,6 +27,8 @@ form.addEventListener('submit', async (e) => {
 
         if (data.has_drawn && data.drawn_name) {
             sessionStorage.setItem('drawn_name', data.drawn_name);
+        } else {
+            sessionStorage.removeItem('drawn_name');
         }
 
         window.location.href = '/losowanie';
