@@ -306,21 +306,36 @@ input:focus {
 /* LOSU texts */
 .losu-texts {
     position: absolute;
-    top: -20px;
-    display: flex;
-    gap: 0.5rem;
+    inset: -30px -40px;
     pointer-events: none;
 }
 
 .losu {
+    position: absolute;
     font-family: 'Dancing Script', cursive;
     font-size: 1.8rem;
     font-weight: 700;
     color: var(--accent-gold);
     opacity: 0;
-    transform: translateY(10px) scale(0.8);
-    transition: none;
     text-shadow: 0 2px 8px rgba(241, 196, 15, 0.5);
+}
+
+.losu-1 {
+    top: -5%;
+    left: 60%;
+    rotate: 12deg;
+}
+
+.losu-2 {
+    top: 35%;
+    left: -20%;
+    rotate: -15deg;
+}
+
+.losu-3 {
+    top: 70%;
+    left: 70%;
+    rotate: 8deg;
 }
 
 .losu.visible {
@@ -328,9 +343,9 @@ input:focus {
 }
 
 @keyframes losuAppear {
-    0%   { opacity: 0; transform: translateY(10px) scale(0.8); }
-    60%  { opacity: 1; transform: translateY(-5px) scale(1.15); }
-    100% { opacity: 1; transform: translateY(0) scale(1); }
+    0%   { opacity: 0; scale: 0.5; }
+    60%  { opacity: 1; scale: 1.2; }
+    100% { opacity: 1; scale: 1; }
 }
 
 /* ===========================
